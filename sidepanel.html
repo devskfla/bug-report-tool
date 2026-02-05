@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한글 이슈 번역기</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <button type="button" class="theme-toggle" id="themeToggle" title="테마 전환">🌙</button>
+      <h1>한글 → 영어 번역</h1>
+      <p class="subtitle">이슈를 한글로 작성하면 영어로 번역해드립니다</p>
+    </header>
+
+    <div class="fields-grid">
+      <div class="field-pair">
+        <div class="input-field">
+          <label>Summary</label>
+          <textarea id="inputSummary" placeholder="이슈 요약을 입력하세요" rows="2" tabindex="1"></textarea>
+        </div>
+        <div class="output-field">
+          <label>Summary (번역)</label>
+          <textarea id="outputSummary" placeholder="번역 결과" rows="2" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="field-pair">
+        <div class="input-field">
+          <label>Frequency</label>
+          <textarea id="inputFrequency" placeholder="발생 빈도를 입력하세요 (예: 항상, 가끔, 1회)" rows="2" tabindex="2"></textarea>
+        </div>
+        <div class="output-field">
+          <label>Frequency (번역)</label>
+          <textarea id="outputFrequency" placeholder="번역 결과" rows="2" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="field-pair">
+        <div class="input-field">
+          <label>Pre-Condition</label>
+          <textarea id="inputPreCondition" placeholder="사전 조건을 입력하세요" rows="2" tabindex="3"></textarea>
+        </div>
+        <div class="output-field">
+          <label>Pre-Condition (번역)</label>
+          <textarea id="outputPreCondition" placeholder="번역 결과" rows="2" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="field-pair">
+        <div class="input-field">
+          <label>Steps</label>
+          <textarea id="inputSteps" placeholder="재현 단계를 입력하세요" rows="3" tabindex="4"></textarea>
+        </div>
+        <div class="output-field">
+          <label>Steps (번역)</label>
+          <textarea id="outputSteps" placeholder="번역 결과" rows="3" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="field-pair">
+        <div class="input-field">
+          <label>Actual Result</label>
+          <textarea id="inputActualResult" placeholder="실제 결과를 입력하세요" rows="2" tabindex="5"></textarea>
+        </div>
+        <div class="output-field">
+          <label>Actual Result (번역)</label>
+          <textarea id="outputActualResult" placeholder="번역 결과" rows="2" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="field-pair">
+        <div class="input-field">
+          <label>Expected Result</label>
+          <textarea id="inputExpectedResult" placeholder="예상 결과를 입력하세요" rows="2" tabindex="6"></textarea>
+        </div>
+        <div class="output-field">
+          <label>Expected Result (번역)</label>
+          <textarea id="outputExpectedResult" placeholder="번역 결과" rows="2" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="translateBtn" class="primary-btn">
+        <span class="btn-text">번역하기</span>
+        <span class="loader" aria-hidden="true"></span>
+      </button>
+      <button id="copyBtn" class="secondary-btn" disabled>
+        전체 결과 복사
+      </button>
+      <button id="refreshBtn" class="icon-btn" title="초기화">
+        🔄
+      </button>
+    </div>
+
+    <p class="hint">💡 입력한 필드만 번역됩니다. 페이지에서 텍스트 선택 후 우클릭 → "한글을 영어로 번역"도 가능합니다</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

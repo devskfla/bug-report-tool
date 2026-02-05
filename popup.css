@@ -1,0 +1,305 @@
+/* ===== CSS Variables - Light & Dark Mode ===== */
+:root {
+  /* Light mode (default) */
+  --bg-body: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  --text-primary: #333;
+  --text-secondary: #495057;
+  --text-muted: #6c757d;
+  --border-color: #dee2e6;
+  --border-accent: #4a90d9;
+  --input-bg: #fff;
+  --output-bg: #f1f3f5;
+  --hint-bg: #e9ecef;
+  --placeholder: #adb5bd;
+  --btn-primary-bg: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+  --btn-primary-hover: linear-gradient(135deg, #357abd 0%, #2868a8 100%);
+  --btn-secondary-bg: #fff;
+  --btn-secondary-border: #4a90d9;
+  --btn-secondary-hover: #e7f1fc;
+  --focus-ring: rgba(74, 144, 217, 0.15);
+}
+
+[data-theme="dark"] {
+  --bg-body: linear-gradient(135deg, #1a1d21 0%, #252a30 100%);
+  --text-primary: #e9ecef;
+  --text-secondary: #ced4da;
+  --text-muted: #adb5bd;
+  --border-color: #495057;
+  --border-accent: #5a9ee6;
+  --input-bg: #2d3238;
+  --output-bg: #252a30;
+  --hint-bg: #2d3238;
+  --placeholder: #6c757d;
+  --btn-primary-bg: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+  --btn-primary-hover: linear-gradient(135deg, #5a9ee6 0%, #4a90d9 100%);
+  --btn-secondary-bg: transparent;
+  --btn-secondary-border: #5a9ee6;
+  --btn-secondary-hover: rgba(74, 144, 217, 0.15);
+  --focus-ring: rgba(90, 158, 230, 0.25);
+}
+
+/* System preference - use when no manual theme set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-body: linear-gradient(135deg, #1a1d21 0%, #252a30 100%);
+    --text-primary: #e9ecef;
+    --text-secondary: #ced4da;
+    --text-muted: #adb5bd;
+    --border-color: #495057;
+    --border-accent: #5a9ee6;
+    --input-bg: #2d3238;
+    --output-bg: #252a30;
+    --hint-bg: #2d3238;
+    --placeholder: #6c757d;
+    --btn-primary-bg: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+    --btn-primary-hover: linear-gradient(135deg, #5a9ee6 0%, #4a90d9 100%);
+    --btn-secondary-bg: transparent;
+    --btn-secondary-border: #5a9ee6;
+    --btn-secondary-hover: rgba(74, 144, 217, 0.15);
+    --focus-ring: rgba(90, 158, 230, 0.25);
+  }
+}
+
+/* ===== Base Styles ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-width: 360px;
+  max-width: 520px;
+  height: 100%;
+  margin: 0;
+  overflow: visible;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-body);
+  transition: color 0.2s, background 0.2s;
+}
+
+.container {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ===== Header & Theme Toggle ===== */
+header {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-accent);
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 18px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  background: var(--hint-bg);
+}
+
+header h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+/* ===== Fields ===== */
+.fields-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: visible;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+  flex-shrink: 0;
+}
+
+.input-field,
+.output-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-field label,
+.output-field label {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.output-field label {
+  color: var(--text-muted);
+}
+
+.field-pair textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  resize: none;
+  min-height: 44px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+
+.field-pair textarea:focus {
+  outline: none;
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.field-pair textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.output-field textarea {
+  background: var(--output-bg);
+}
+
+/* ===== Buttons ===== */
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.primary-btn,
+.secondary-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.primary-btn {
+  background: var(--btn-primary-bg);
+  color: white;
+  position: relative;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: var(--btn-secondary-bg);
+  color: var(--border-accent);
+  border: 2px solid var(--btn-secondary-border);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: var(--btn-secondary-hover);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  padding: 10px 14px;
+  min-width: 44px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--btn-secondary-bg);
+  color: var(--text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-accent);
+  background: var(--btn-secondary-hover);
+  color: var(--border-accent);
+}
+
+.loader {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.primary-btn.loading .btn-text {
+  visibility: hidden;
+}
+
+.primary-btn.loading .loader {
+  display: inline-block;
+  position: absolute;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Hint ===== */
+.hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  padding: 8px 10px;
+  background: var(--hint-bg);
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: color 0.2s, background 0.2s;
+}

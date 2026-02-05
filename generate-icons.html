@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>아이콘 생성</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Chrome 확장용 아이콘 생성</h2>
+  <p>아래 버튼을 클릭하면 icons 폴더에 저장할 PNG 파일이 다운로드됩니다.</p>
+  <p>다운로드된 파일을 icons 폴더에 저장해주세요.</p>
+  <button onclick="generateIcons()">아이콘 생성 및 다운로드</button>
+  <div id="links"></div>
+  <script>
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const div = document.getElementById('links');
+      div.innerHTML = '';
+
+      sizes.forEach(size => {
+        canvas.width = size;
+        canvas.height = size;
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#4a90d9');
+        gradient.addColorStop(1, '#357abd');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = 'white';
+        ctx.font = `bold ${size/2}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('한→영', size/2, size/2);
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.textContent = `icon${size}.png 다운로드`;
+        link.style.display = 'block';
+        link.style.marginTop = '10px';
+        div.appendChild(link);
+        link.click();
+      });
+      alert('3개의 아이콘 파일이 다운로드되었습니다. icons 폴더에 저장해주세요.');
+    }
+  </script>
+</body>
+</html>
